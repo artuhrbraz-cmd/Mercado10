@@ -1,1 +1,51 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#075fca"><meta name="description" content="Mercado 10 — catálogo de tecnologia e eletrônicos."><title>Mercado 10 | Tecnologia e eletrônicos</title><link rel="stylesheet" href="styles.css?v=6"></head><body><div class="top">MERCADO 10 • LOJA EM PREPARAÇÃO</div><header class="head"><a class="logo" href="#">MERCADO<span>10</span></a><div class="search"><input id="search" placeholder="Buscar produtos e categorias..." aria-label="Buscar produtos"><button onclick="render()">BUSCAR</button></div><button class="cart" onclick="toggleCart()">🛒 Carrinho (<span id="count">0</span>)</button></header><nav><a href="#catalogo">Início</a><a href="#catalogo">Produtos</a><a href="#sobre">Sobre a loja</a></nav><main><div class="demo"><b>LOJA EM PREPARAÇÃO:</b> este catálogo já consulta o banco de dados do Mercado 10. Os produtos só aparecerão após serem cadastrados e publicados. Ainda não há checkout, entrega ou pagamento habilitados.</div><section class="hero" aria-label="Ofertas Mercado 10"><a class="hero-banner-link" href="#catalogo" aria-label="Ver produtos do catálogo"><img class="hero-banner" src="file_000000002848820ead3749cc3327966c.png" alt="Mercado 10 — ofertas em um só lugar"></a></section><div class="trust"><div>📱 Experiência mobile<small>Layout adaptado para celular</small></div><div>🔎 Catálogo conectado<small>Produtos carregados do banco de dados</small></div><div>🛒 Carrinho de demonstração<small>Sem finalização de pedidos</small></div><div>🧪 Ambiente de testes<small>Sem pedidos ou pagamentos reais</small></div></div><section id="catalogo"><div class="section"><div><h2>Catálogo de produtos</h2><p>Explore as categorias e encontre o que procura.</p></div></div><div class="filters" id="filters"></div><div class="grid" id="products"></div></section></main><footer id="sobre"><b>MERCADO 10 — TECNOLOGIA, ELETRÔNICOS E COMPONENTES</b><small>O catálogo consulta o banco de dados do Mercado 10. O carrinho ainda é demonstrativo e não registra pedidos. A loja não está aberta para vendas; checkout, frete, políticas, atendimento e pagamentos serão configurados antes do lançamento.</small></footer><aside class="drawer" id="drawer"><div class="drawer-head"><b>Meu carrinho</b><button class="close" onclick="toggleCart()">×</button></div><div class="drawer-items" id="drawer-items"></div><div class="total"><span>Total ilustrativo</span><span id="total">R$ 0,00</span></div><p class="note">Carrinho apenas para teste. A finalização de compra será ativada após a integração do sistema.</p></aside><div class="modalbg" id="modalbg" onclick="if(event.target===this)closeDetail()"><div class="modal" id="detail-content"></div></div><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Mercado 10 — tecnologia, eletrônicos e componentes.">
+  <title>Mercado 10 | Tecnologia e eletrônicos</title>
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <div class="announcement">MERCADO 10 <span>•</span> TECNOLOGIA, ELETRÔNICOS E INOVAÇÃO</div>
+  <header class="head">
+    <a class="logo" href="#">MERCADO<span>10</span></a>
+    <div class="search"><input id="search" placeholder="O que você está procurando?" aria-label="Buscar produtos"><button onclick="render()" aria-label="Buscar">⌕</button></div>
+    <div class="head-actions">
+      <a class="account" href="admin.html" title="Área administrativa"><span>♙</span><small>Minha conta</small></a>
+      <button class="cart" onclick="toggleCart()" aria-label="Abrir carrinho"><span>🛒</span><small>Carrinho (<b id="count">0</b>)</small></button>
+    </div>
+  </header>
+  <nav class="main-nav">
+    <a href="#">Início</a><a href="#categorias">Categorias</a><a href="#catalogo">Produtos</a><a href="#catalogo">Ofertas</a><a href="#sobre">Sobre o Mercado 10</a>
+  </nav>
+  <main>
+    <div class="demo"><b>LOJA EM PREPARAÇÃO:</b> este catálogo já consulta o banco de dados do Mercado 10. Os produtos aparecerão aqui após serem cadastrados e publicados. Checkout, entrega e pagamentos ainda não estão habilitados.</div>
+    <section class="hero" aria-label="Destaque Mercado 10">
+      <div class="hero-copy">
+        <span class="eyebrow">TECNOLOGIA PARA IR MAIS LONGE</span>
+        <h1>O FUTURO DA<br>TECNOLOGIA <em>COMEÇA AQUI.</em></h1>
+        <p>Eletrônicos, acessórios e inovação para transformar seu dia a dia.</p>
+        <a class="hero-cta" href="#catalogo">EXPLORAR PRODUTOS <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="tech-mark">M10</div><div class="hero-lines"></div></div>
+      <div class="hero-benefits"><div><span>🚚</span><b>Praticidade</b><small>Encontre tudo em um só lugar</small></div><div><span>⚡</span><b>Tecnologia</b><small>Produtos para o seu dia a dia</small></div><div><span>🔒</span><b>Compra segura</b><small>Experiência em desenvolvimento</small></div><div><span>💬</span><b>Atendimento</b><small>Em breve, canais de suporte</small></div></div>
+    </section>
+    <section class="category-section" id="categorias">
+      <div class="section-heading"><div><span class="eyebrow">ENCONTRE O QUE PRECISA</span><h2>Compre por categoria</h2></div><a href="#catalogo">Ver catálogo <span>→</span></a></div>
+      <div class="category-showcase" id="category-showcase"><div class="loading-categories">Carregando categorias...</div></div>
+    </section>
+    <section id="catalogo" class="catalog-section">
+      <div class="section-heading"><div><span class="eyebrow">SELEÇÃO MERCADO 10</span><h2>Produtos em destaque</h2><p>Descubra os itens disponíveis em nosso catálogo.</p></div></div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="products"></div>
+    </section>
+  </main>
+  <footer id="sobre"><div class="footer-brand">MERCADO<span>10</span></div><b>TECNOLOGIA, ELETRÔNICOS E COMPONENTES</b><small>O catálogo consulta o banco de dados do Mercado 10. O carrinho ainda é demonstrativo e não registra pedidos. A loja não está aberta para vendas; checkout, frete, políticas, atendimento e pagamentos serão configurados antes do lançamento.</small><div class="footer-bottom">© Mercado 10 — Todos os direitos reservados.</div></footer>
+  <aside class="drawer" id="drawer"><div class="drawer-head"><b>Meu carrinho</b><button class="close" onclick="toggleCart()">×</button></div><div class="drawer-items" id="drawer-items"></div><div class="total"><span>Total ilustrativo</span><span id="total">R$ 0,00</span></div><p class="note">Carrinho apenas para teste. A finalização de compra será ativada após a integração do sistema.</p></aside>
+  <div class="modalbg" id="modalbg"><div class="modal" id="detail-content"></div></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
