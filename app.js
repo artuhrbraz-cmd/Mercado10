@@ -1,4 +1,42 @@
 // Mercado 10 — catálogo conectado ao Supabase
+function initHeroCarousel() {
+  const slides = [...document.querySelectorAll(".hero-slide")];
+  const dots = [...document.querySelectorAll(".carousel-dot")];
+  const carousel = document.querySelector(".hero-carousel");
+  if (!slides.length || !carousel) return;
+  let active = 0;
+  let timer;
+  const show = index => {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-active", i === active);
+      slide.setAttribute("aria-hidden", i === active ? "false" : "true");
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === active);
+      if (i === active) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timer = setInterval(() => show(active + 1), 5000);
+    }
+  };
+  carousel.querySelector(".prev").addEventListener("click", () => { show(active - 1); start(); });
+  carousel.querySelector(".next").addEventListener("click", () => { show(active + 1); start(); });
+  dots.forEach((dot, i) => dot.addEventListener("click", () => { show(i); start(); }));
+  carousel.addEventListener("mouseenter", stop);
+  carousel.addEventListener("mouseleave", start);
+  carousel.addEventListener("focusin", stop);
+  carousel.addEventListener("focusout", start);
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  show(0);
+  start();
+}
+
 const SUPABASE_URL = "https://xlazpgwsxilrjtvohyij.supabase.co";
 const SUPABASE_KEY = "sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3";
 
@@ -177,4 +215,5 @@ document.getElementById("search").addEventListener("input", render);
 document.getElementById("modalbg").addEventListener("click", event => { if (event.target.id === "modalbg") closeDetail(); });
 filters();
 updateCart();
+initHeroCarousel();
 initStore();
