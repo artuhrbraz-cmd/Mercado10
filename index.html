@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#080d18">
   <meta name="description" content="Mercado 10 — tecnologia, eletrônicos e componentes.">
   <title>Mercado 10 | Tecnologia e eletrônicos</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <div class="announcement">MERCADO 10 <span>•</span> TECNOLOGIA, ELETRÔNICOS E INOVAÇÃO</div>
@@ -23,14 +23,40 @@
   </nav>
   <main>
     <div class="demo"><b>LOJA EM PREPARAÇÃO:</b> este catálogo já consulta o banco de dados do Mercado 10. Os produtos aparecerão aqui após serem cadastrados e publicados. Checkout, entrega e pagamentos ainda não estão habilitados.</div>
-    <section class="hero" aria-label="Destaque Mercado 10">
-      <div class="hero-copy">
-        <span class="eyebrow">TECNOLOGIA PARA IR MAIS LONGE</span>
-        <h1>O FUTURO DA<br>TECNOLOGIA <em>COMEÇA AQUI.</em></h1>
-        <p>Eletrônicos, acessórios e inovação para transformar seu dia a dia.</p>
-        <a class="hero-cta" href="#catalogo">EXPLORAR PRODUTOS <span>→</span></a>
+    <section class="hero-carousel" aria-label="Destaques Mercado 10" aria-roledescription="carrossel">
+      <div class="hero-slides" id="hero-slides">
+        <article class="hero-slide is-active" data-slide="0" style="--slide-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85')">
+          <div class="slide-shade"></div><div class="slide-copy">
+            <span class="eyebrow">TECNOLOGIA PARA IR MAIS LONGE</span>
+            <h1>O FUTURO DA<br>TECNOLOGIA <em>COMEÇA AQUI.</em></h1>
+            <p>Eletrônicos, acessórios e inovação para transformar seu dia a dia.</p>
+            <a class="hero-cta" href="#catalogo">EXPLORAR PRODUTOS <span>→</span></a>
+          </div><span class="slide-kicker">MERCADO 10 · INOVAÇÃO</span>
+        </article>
+        <article class="hero-slide" data-slide="1" style="--slide-image:url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1800&q=85')">
+          <div class="slide-shade"></div><div class="slide-copy">
+            <span class="eyebrow">SEU UNIVERSO GAMER</span>
+            <h1>JOGUE COM<br><em>MAIS ESTILO.</em></h1>
+            <p>Acessórios e tecnologia para elevar cada partida.</p>
+            <a class="hero-cta" href="#categorias">EXPLORAR CATEGORIAS <span>→</span></a>
+          </div><span class="slide-kicker">MERCADO 10 · GAMES</span>
+        </article>
+        <article class="hero-slide" data-slide="2" style="--slide-image:url('https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1800&q=85')">
+          <div class="slide-shade"></div><div class="slide-copy">
+            <span class="eyebrow">DESCUBRA NOVAS POSSIBILIDADES</span>
+            <h1>INOVAÇÃO EM<br><em>CADA DETALHE.</em></h1>
+            <p>Explore o mundo da automação, robótica e conectividade.</p>
+            <a class="hero-cta" href="#catalogo">VER NOVIDADES <span>→</span></a>
+          </div><span class="slide-kicker">MERCADO 10 · EXPLORAR</span>
+        </article>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="tech-mark">M10</div><div class="hero-lines"></div></div>
+      <button class="carousel-arrow prev" type="button" aria-label="Banner anterior">‹</button>
+      <button class="carousel-arrow next" type="button" aria-label="Próximo banner">›</button>
+      <div class="carousel-dots" id="carousel-dots" aria-label="Selecionar banner">
+        <button class="carousel-dot active" type="button" aria-label="Mostrar banner 1" aria-current="true"></button>
+        <button class="carousel-dot" type="button" aria-label="Mostrar banner 2"></button>
+        <button class="carousel-dot" type="button" aria-label="Mostrar banner 3"></button>
+      </div>
       <div class="hero-benefits"><div><span>🚚</span><b>Praticidade</b><small>Encontre tudo em um só lugar</small></div><div><span>⚡</span><b>Tecnologia</b><small>Produtos para o seu dia a dia</small></div><div><span>🔒</span><b>Compra segura</b><small>Experiência em desenvolvimento</small></div><div><span>💬</span><b>Atendimento</b><small>Em breve, canais de suporte</small></div></div>
     </section>
     <section class="category-section" id="categorias">
