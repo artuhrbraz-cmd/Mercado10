@@ -7,6 +7,7 @@
 <section id="panel" class="admin-hidden">
 <div class="admin-top"><div><h1 style="margin:0">Painel Mercado 10</h1><p style="margin:5px 0;color:#64748b">Produtos, preços, fotos e estoque.</p></div><button id="logoutBtn" class="admin-btn alt">SAIR</button></div>
 <div id="panelMsg" class="admin-status">Conectado.</div>
+<section class="admin-card"><h2>Segurança da conta</h2><p style="margin:0 0 14px;color:#64748b;font-size:13px">Altere a senha usada para entrar no painel administrativo.</p><form id="changePasswordForm" class="admin-form"><label class="wide">Senha atual<input id="currentAdminPassword" type="password" autocomplete="current-password" required></label><label>Nova senha<input id="newAdminPassword" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirmar nova senha<input id="confirmAdminPassword" type="password" minlength="8" autocomplete="new-password" required></label><div class="wide admin-actions"><button class="admin-btn" type="submit">ALTERAR SENHA</button></div></form></section>
 <section class="admin-card"><h2 id="formTitle">Cadastrar produto</h2><form id="productForm" class="admin-form">
 <input id="productId" type="hidden">
 <label>Nome do produto<input id="pName" required maxlength="120"></label>
@@ -24,4 +25,4 @@
 </form></section>
 <section class="admin-card"><div class="admin-top"><h2>Produtos cadastrados</h2><button class="admin-btn alt" id="refreshBtn">ATUALIZAR</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Status</th><th>Ações</th></tr></thead><tbody id="productRows"><tr><td colspan="5">Carregando...</td></tr></tbody></table></div></section>
 <section class="admin-card"><div class="admin-top"><div><h2>Clientes cadastrados</h2><p style="margin:4px 0;color:#64748b;font-size:13px">Dados de contato disponíveis somente para administradores.</p></div><button class="admin-btn alt" id="customersRefreshBtn">ATUALIZAR CLIENTES</button></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Cliente</th><th>E-mail</th><th>Telefone</th><th>Cadastro</th><th>Contato</th></tr></thead><tbody id="customerRows"><tr><td colspan="5">Carregando...</td></tr></tbody></table></div></section>
-</section></main><script src="admin.js?v=2" defer></script></body></html>
+</section></main><script src="admin.js?v=3" defer></script></body></html>
