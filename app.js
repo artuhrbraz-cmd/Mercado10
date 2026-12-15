@@ -1,1 +1,157 @@
-const products=[{"id":1,"n":"Carregador USB-C 20W","c":"Acessórios para celular","p":39.9,"i":"photo-1583394838336-acd977736f90","d":"Carregador USB-C de demonstração. Confira potência, padrão de conexão e compatibilidade antes de uma futura publicação."},{"id":2,"n":"Cabo USB-C reforçado","c":"Acessórios para celular","p":19.9,"i":"photo-1598327105666-5b89351aff97","d":"Cabo USB-C ilustrativo para teste de navegação do catálogo."},{"id":3,"n":"Fone Bluetooth","c":"Áudio e vídeo","p":79.9,"i":"photo-1505751172876-fa1923c5c528","d":"Fone sem fio ilustrativo. Especificações reais ainda precisam ser cadastradas."},{"id":4,"n":"Power bank portátil","c":"Acessórios para celular","p":99.9,"i":"photo-1609592806596-b43bada2f5f2","d":"Bateria externa de demonstração. Capacidade e compatibilidade precisam ser confirmadas."},{"id":5,"n":"Mini drone","c":"Drones e acessórios","p":299.9,"i":"photo-1473968512647-3e447244af8f","d":"Drone ilustrativo para compor a vitrine de testes."},{"id":6,"n":"Placa Arduino compatível","c":"Componentes e robótica","p":59.9,"i":"photo-1518770660439-4636190af475","d":"Placa de desenvolvimento ilustrativa. Verifique modelo e pinagem."},{"id":7,"n":"Kit ESP32","c":"Componentes e robótica","p":49.9,"i":"photo-1553406830-ef2513450d76","d":"Módulo ESP32 ilustrativo para testes do catálogo."},{"id":8,"n":"Notebook","c":"Informática e PC","p":2499.9,"i":"photo-1496181133206-80ce9b88a853","d":"Imagem ilustrativa de notebook. Marca, configuração e disponibilidade não foram cadastradas."},{"id":9,"n":"Mouse sem fio","c":"Informática e PC","p":49.9,"i":"photo-1527814050087-3793815479db","d":"Mouse de demonstração."},{"id":10,"n":"Teclado mecânico","c":"Games e acessórios","p":189.9,"i":"photo-1587829741301-dc798b83add3","d":"Teclado ilustrativo para demonstração da interface."},{"id":11,"n":"Câmera de segurança","c":"Segurança e automação","p":139.9,"i":"photo-1557324232-b8917d3c3dcb","d":"Câmera ilustrativa. Recursos e compatibilidade devem ser verificados."},{"id":12,"n":"Kit de ferramentas","c":"Ferramentas e manutenção","p":89.9,"i":"photo-1530124566582-a618bc2615dc","d":"Kit de ferramentas ilustrativo."}];let category="Todos",cart={};const money=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});const img=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=80";function render(){const q=document.getElementById("search").value.toLowerCase();const list=products.filter(p=>(category==="Todos"||p.c===category)&&(p.n+" "+p.c).toLowerCase().includes(q));document.getElementById("products").innerHTML=list.length?list.map(p=>'<article class="product" onclick="detail('+p.id+')"><div class="photo"><img loading="lazy" src="'+img(p.i)+'" alt="'+p.n+'"></div><div class="info"><div class="cat">'+p.c+'</div><h3>'+p.n+'</h3><div class="price">'+money(p.p)+'</div><div class="note">Preço ilustrativo • ambiente de testes</div><div class="actions"><button class="add" onclick="event.stopPropagation();add('+p.id+')">ADICIONAR</button><button class="view" onclick="event.stopPropagation();detail('+p.id+')">VER</button></div></div></article>').join(""):'<div class="empty">Nenhum produto encontrado.</div>'}function filters(){const cats=["Todos",...new Set(products.map(p=>p.c))];document.getElementById("filters").innerHTML=cats.map(c=>'<button class="filter '+(category===c?'active':'')+'" data-category="'+encodeURIComponent(c)+'">'+c+'</button>').join("");document.querySelectorAll("#filters [data-category]").forEach(b=>b.addEventListener("click",()=>setCat(decodeURIComponent(b.dataset.category))))}function setCat(c){category=c;filters();render()}function add(id){cart[id]=(cart[id]||0)+1;updateCart();document.getElementById("drawer").classList.add("open")}function qty(id,n){cart[id]+=n;if(cart[id]<=0)delete cart[id];updateCart()}function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0),total=0;document.getElementById("count").textContent=count;document.getElementById("drawer-items").innerHTML=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);total+=p.p*q;return '<div class="cartrow"><img src="'+img(p.i)+'"><div style="flex:1"><b>'+p.n+'</b><br>'+money(p.p)+'<br><button onclick="qty('+id+',-1)">−</button>'+q+'<button onclick="qty('+id+',1)">+</button></div></div>'}).join("")||'<p>Seu carrinho está vazio.</p>';document.getElementById("total").textContent=money(total)}function detail(id){let p=products.find(x=>x.id===id);document.getElementById("detail-content").innerHTML='<div class="modalhead"><b>'+p.n+'</b><button class="close" onclick="closeDetail()">×</button></div><div class="detail"><img src="'+img(p.i)+'"><div><div class="cat">'+p.c+'</div><h2>'+p.n+'</h2><div class="price">'+money(p.p)+'</div><div class="note">Preço ilustrativo • não é oferta comercial</div><p>'+p.d+'</p><p>Este produto é apenas um exemplo visual. Fotos, preços, especificações e estoque reais serão cadastrados antes da abertura da loja.</p><button class="primary" onclick="add('+p.id+');closeDetail()">ADICIONAR AO CARRINHO</button></div></div>';document.getElementById("modalbg").classList.add("show")}function closeDetail(){document.getElementById("modalbg").classList.remove("show")}function toggleCart(){document.getElementById("drawer").classList.toggle("open")}document.getElementById("search").addEventListener("input",render);filters();render();updateCart();
+// Mercado 10 — catálogo conectado ao Supabase
+const SUPABASE_URL = "https://xlazpgwsxilrjtvohyij.supabase.co";
+const SUPABASE_KEY = "sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3";
+
+let products = [];
+let categories = [];
+let category = "Todos";
+let cart = {};
+
+const money = value => Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+
+async function dbGet(table, query = "") {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*${query}`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+  });
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(`Supabase (${response.status}): ${message}`);
+  }
+  return response.json();
+}
+
+function productImage(product) {
+  if (product.image_url) return product.image_url;
+  if (Array.isArray(product.gallery) && product.gallery.length) return product.gallery[0];
+  return "";
+}
+
+function filters() {
+  const names = ["Todos", ...categories.map(item => item.name)];
+  document.getElementById("filters").innerHTML = names.map(name =>
+    `<button class="filter ${category === name ? "active" : ""}" data-category="${escapeHTML(name)}">${escapeHTML(name)}</button>`
+  ).join("");
+  document.querySelectorAll("#filters [data-category]").forEach(button => {
+    button.addEventListener("click", () => setCat(button.dataset.category));
+  });
+}
+
+function render() {
+  const query = document.getElementById("search").value.trim().toLocaleLowerCase("pt-BR");
+  const list = products.filter(product => {
+    const categoryName = categories.find(item => item.id === product.category_id)?.name || "";
+    return (category === "Todos" || categoryName === category) &&
+      `${product.name} ${categoryName} ${product.short_description || ""}`.toLocaleLowerCase("pt-BR").includes(query);
+  });
+  const target = document.getElementById("products");
+  if (!list.length) {
+    target.innerHTML = `<div class="empty">${products.length ? "Nenhum produto encontrado com essa busca." : "Nosso catálogo está sendo preparado. Em breve, os produtos cadastrados aparecerão aqui."}</div>`;
+    return;
+  }
+  target.innerHTML = list.map(product => {
+    const name = escapeHTML(product.name);
+    const cat = escapeHTML(categories.find(item => item.id === product.category_id)?.name || "Produtos");
+    const image = productImage(product);
+    return `<article class="product" data-open="${product.id}">
+      <div class="photo">${image ? `<img loading="lazy" src="${escapeHTML(image)}" alt="${name}">` : '<span>Imagem em breve</span>'}</div>
+      <div class="info"><div class="cat">${cat}</div><h3>${name}</h3>
+      <div class="price">${money(product.price)}</div>
+      <div class="note">${Number(product.stock_quantity) > 0 ? "Disponível" : "Consulte disponibilidade"}</div>
+      <div class="actions"><button class="add" data-add="${product.id}">ADICIONAR</button><button class="view" data-view="${product.id}">VER</button></div></div>
+    </article>`;
+  }).join("");
+  target.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => detail(el.dataset.open)));
+  target.querySelectorAll("[data-add]").forEach(el => el.addEventListener("click", event => { event.stopPropagation(); add(el.dataset.add); }));
+  target.querySelectorAll("[data-view]").forEach(el => el.addEventListener("click", event => { event.stopPropagation(); detail(el.dataset.view); }));
+}
+
+function setCat(name) { category = name; filters(); render(); }
+
+function add(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+  if (Number(product.stock_quantity) <= 0) {
+    alert("Este produto está sem disponibilidade cadastrada no momento.");
+    return;
+  }
+  const current = cart[id] || 0;
+  if (current >= Number(product.stock_quantity)) {
+    alert("Quantidade máxima disponível atingida.");
+    return;
+  }
+  cart[id] = current + 1;
+  updateCart();
+  document.getElementById("drawer").classList.add("open");
+}
+
+function qty(id, amount) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+  const next = (cart[id] || 0) + amount;
+  if (next <= 0) delete cart[id];
+  else if (next <= Number(product.stock_quantity)) cart[id] = next;
+  updateCart();
+}
+
+function updateCart() {
+  const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
+  let total = 0;
+  document.getElementById("count").textContent = count;
+  document.getElementById("drawer-items").innerHTML = Object.entries(cart).map(([id, quantity]) => {
+    const product = products.find(item => item.id === id);
+    if (!product) return "";
+    total += Number(product.price) * quantity;
+    const image = productImage(product);
+    return `<div class="cartrow">${image ? `<img src="${escapeHTML(image)}" alt="">` : ""}
+      <div style="flex:1"><b>${escapeHTML(product.name)}</b><br>${money(product.price)}<br>
+      <button data-qty="${id}" data-amount="-1">−</button> ${quantity} <button data-qty="${id}" data-amount="1">+</button></div></div>`;
+  }).join("") || "<p>Seu carrinho está vazio.</p>";
+  document.getElementById("drawer-items").querySelectorAll("[data-qty]").forEach(button =>
+    button.addEventListener("click", () => qty(button.dataset.qty, Number(button.dataset.amount)))
+  );
+  document.getElementById("total").textContent = money(total);
+}
+
+function detail(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+  const categoryName = categories.find(item => item.id === product.category_id)?.name || "Produtos";
+  const image = productImage(product);
+  document.getElementById("detail-content").innerHTML = `
+    <div class="modalhead"><b>${escapeHTML(product.name)}</b><button class="close" onclick="closeDetail()">×</button></div>
+    <div class="detail">${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}">` : '<div class="photo">Imagem em breve</div>'}
+    <div><div class="cat">${escapeHTML(categoryName)}</div><h2>${escapeHTML(product.name)}</h2>
+    <div class="price">${money(product.price)}</div><p>${escapeHTML(product.description || product.short_description || "Mais informações em breve.")}</p>
+    <p>${Number(product.stock_quantity) > 0 ? `Estoque informado: ${Number(product.stock_quantity)} unidade(s).` : "Disponibilidade a confirmar."}</p>
+    <button class="primary" id="detail-add" ${Number(product.stock_quantity) <= 0 ? "disabled" : ""}>ADICIONAR AO CARRINHO</button></div></div>`;
+  document.getElementById("detail-add").addEventListener("click", () => { add(product.id); closeDetail(); });
+  document.getElementById("modalbg").classList.add("show");
+}
+
+function closeDetail() { document.getElementById("modalbg").classList.remove("show"); }
+function toggleCart() { document.getElementById("drawer").classList.toggle("open"); }
+
+async function initStore() {
+  const target = document.getElementById("products");
+  target.innerHTML = '<div class="empty">Carregando catálogo...</div>';
+  try {
+    const [categoryRows, productRows] = await Promise.all([
+      dbGet("m10_categories", "&is_active=eq.true&order=sort_order.asc"),
+      dbGet("m10_products", "&is_active=eq.true&order=created_at.desc")
+    ]);
+    categories = categoryRows;
+    products = productRows;
+    filters();
+    render();
+  } catch (error) {
+    console.error(error);
+    target.innerHTML = '<div class="empty">Não foi possível carregar o catálogo agora. Atualize a página em instantes.</div>';
+  }
+}
+
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("modalbg").addEventListener("click", event => { if (event.target.id === "modalbg") closeDetail(); });
+filters();
+updateCart();
+initStore();
