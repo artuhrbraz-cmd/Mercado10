@@ -37,3 +37,81 @@ footer{margin-top:45px;background:#080e19;color:white;padding:30px max(18px,calc
 @media(max-width:370px){.hero h1{font-size:29px}.hero-benefits{gap:11px 5px}.account small{display:none}.category-card b{font-size:8px}}
 
 @media(prefers-reduced-motion:reduce){.hero-slide,.carousel-dot{transition:none}}
+
+
+/* Identidade visual Mercado 10 — degradê contínuo dark, azul e claro */
+body{
+  background:linear-gradient(180deg,
+    #060a12 0,
+    #080f1c 260px,
+    #0b1c34 560px,
+    #123d70 900px,
+    #477eb6 1120px,
+    #b9d0e9 1370px,
+    #edf3fa 1580px,
+    #f5f7fa 1800px);
+  background-repeat:no-repeat;
+  background-color:#f5f7fa;
+}
+.announcement{background:#05080f;color:#dce8fa}
+.head{
+  background:rgba(7,13,24,.96);
+  color:#f5f8ff;
+  border-bottom:1px solid #ffffff18;
+  backdrop-filter:blur(14px);
+}
+.logo{color:#fff}
+.logo span{color:#65a5ff}
+.search{background:#111d30;border-color:#263a56}
+.search input{color:#f3f7ff}
+.search input::placeholder{color:#9aabc2}
+.head-actions .account,.head-actions .cart{color:#eef4ff}
+.main-nav{
+  background:rgba(8,16,29,.96);
+  border-bottom:1px solid #ffffff16;
+  color:#d8e5f7;
+}
+.main-nav a:hover{color:#75adff}
+.demo{
+  background:rgba(12,27,48,.88);
+  border:1px solid #6e9ed055;
+  color:#dceaff;
+  box-shadow:0 8px 24px #02091620;
+}
+.category-section{padding:8px 0 5px}
+.category-section .section-heading h2{color:#fff}
+.category-section .section-heading>a{color:#e2efff}
+.category-section .section-heading>a:hover{color:#fff}
+.category-section .category-card{
+  background:rgba(8,24,44,.34);
+  border:1px solid rgba(224,239,255,.24);
+  color:#f4f8ff;
+  backdrop-filter:blur(12px);
+}
+.category-section .category-card:hover{
+  background:rgba(16,49,83,.62);
+  border-color:#a9d0ff;
+  box-shadow:0 10px 28px #06152b30;
+}
+.category-section .category-icon{background:rgba(218,235,255,.13)}
+.category-section .loading-categories{color:#e0edff}
+.catalog-section{
+  position:relative;
+  margin-left:-18px;
+  margin-right:-18px;
+  padding:28px 18px 30px;
+  background:linear-gradient(180deg,#f0f5fb 0%,#fff 125px);
+  border-radius:12px 12px 0 0;
+  box-shadow:0 -12px 35px #0b25401a;
+}
+.catalog-section .section-heading h2{color:#101827}
+.catalog-section .section-heading p{color:#65748a}
+footer{margin-top:0}
+@media(max-width:620px){
+  .catalog-section{
+    margin-left:-12px;
+    margin-right:-12px;
+    padding:24px 12px 26px;
+    border-radius:10px 10px 0 0;
+  }
+}
