@@ -27,6 +27,28 @@ function productImage(product) {
   return "";
 }
 
+function categoryShowcase() {
+  const icons = {
+    "Acessórios para celular":"📱","Drones e acessórios":"🚁",
+    "Componentes e robótica":"🤖","Informática e PC":"💻",
+    "Ferramentas e manutenção":"🛠️","Áudio e vídeo":"🎧",
+    "Segurança e automação":"📷","Games e acessórios":"🎮"
+  };
+  const target = document.getElementById("category-showcase");
+  if (!target) return;
+  target.innerHTML = categories.map(item => `
+    <button class="category-card" data-show-category="${escapeHTML(item.name)}">
+      <span class="category-icon">${icons[item.name] || "⚡"}</span>
+      <b>${escapeHTML(item.name)}</b>
+    </button>`).join("");
+  target.querySelectorAll("[data-show-category]").forEach(button =>
+    button.addEventListener("click", () => {
+      setCat(button.dataset.showCategory);
+      document.getElementById("catalogo").scrollIntoView({behavior:"smooth"});
+    })
+  );
+}
+
 function filters() {
   const names = ["Todos", ...categories.map(item => item.name)];
   document.getElementById("filters").innerHTML = names.map(name =>
@@ -142,6 +164,7 @@ async function initStore() {
     ]);
     categories = categoryRows;
     products = productRows;
+    categoryShowcase();
     filters();
     render();
   } catch (error) {
