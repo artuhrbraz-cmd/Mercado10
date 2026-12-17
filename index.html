@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#ee4d2d">
   <meta name="description" content="Mercado 10 — tecnologia, eletrônicos e componentes.">
   <title>Mercado 10 | Tecnologia e eletrônicos</title>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body class="storefront">
-  <div class="announcement">MERCADO 10 <span>•</span> O SEU MARKETPLACE DE TECNOLOGIA</div>
+  <div class="announcement">MERCADO 10 <span>•</span> OFERTAS E NOVIDADES TODOS OS DIAS</div>
   <header class="head">
     <a class="logo" href="#">MERCADO<span>10</span></a>
-    <div class="search"><input id="search" placeholder="O que você está procurando?" aria-label="Buscar produtos"><button onclick="render()" aria-label="Buscar">⌕</button></div>
+    <div class="search"><input id="search" placeholder="Buscar no Mercado 10" aria-label="Buscar produtos"><button onclick="render()" aria-label="Buscar">⌕</button></div>
     <div class="head-actions">
       <a class="account" href="conta.html" title="Perfil do cliente" aria-label="Abrir perfil do cliente"><span>♙</span><small>Perfil</small></a>
       <button class="cart" onclick="toggleCart()" aria-label="Abrir carrinho"><span>🛒</span><small>Carrinho (<b id="count">0</b>)</small></button>
@@ -59,12 +59,24 @@
       </div>
       <div class="hero-benefits"><div><span>🚚</span><b>Praticidade</b><small>Encontre tudo em um só lugar</small></div><div><span>⚡</span><b>Tecnologia</b><small>Produtos para o seu dia a dia</small></div><div><span>🔒</span><b>Compra segura</b><small>Experiência em desenvolvimento</small></div><div><span>💬</span><b>Atendimento</b><small>Em breve, canais de suporte</small></div></div>
     </section>
-    <section class="category-section" id="categorias">
-      <div class="section-heading"><div><span class="eyebrow">ENCONTRE O QUE PRECISA</span><h2>Compre por categoria</h2></div><a href="#catalogo">Ver catálogo <span>→</span></a></div>
+    <section class="quick-links" aria-label="Atalhos">
+    <a href="#catalogo"><span class="quick-icon coin">S</span><b>Ofertas</b></a>
+    <a href="#catalogo"><span class="quick-icon coupon">%</span><b>Cupons</b></a>
+    <a href="#catalogo"><span class="quick-icon full">10</span><b>Mais vendidos</b></a>
+    <a href="#catalogo"><span class="quick-icon live">▶</span><b>Vídeos</b></a>
+    <a href="#categorias"><span class="quick-icon new">✦</span><b>Novidades</b></a>
+    <a href="conta.html"><span class="quick-icon user">♙</span><b>Minha conta</b></a>
+  </section>
+  <section class="promo-banners" aria-label="Vitrines promocionais">
+    <a class="promo-tile promo-one" href="#catalogo"><span>TECNOLOGIA EM OFERTA</span><b>Até 30% OFF</b><small>Ver produtos →</small></a>
+    <a class="promo-tile promo-two" href="#catalogo"><span>MONTE SEU SETUP</span><b>Seu próximo upgrade</b><small>Explorar agora →</small></a>
+  </section>
+  <section class="category-section" id="categorias">
+      <div class="section-heading"><div><span class="eyebrow">ENCONTRE O QUE PRECISA</span><h2>Explore as categorias</h2></div><a href="#catalogo">Ver catálogo <span>→</span></a></div>
       <div class="category-showcase" id="category-showcase"><div class="loading-categories">Carregando categorias...</div></div>
     </section>
     <section id="catalogo" class="catalog-section">
-      <div class="section-heading"><div><span class="eyebrow">SELEÇÃO MERCADO 10</span><h2>Produtos em destaque</h2><p>Descubra os itens disponíveis em nosso catálogo.</p></div></div>
+      <div class="section-heading"><div><span class="eyebrow">SELEÇÃO MERCADO 10</span><h2>Descobertas para você</h2><p>Produtos de demonstração para visualizar a nova loja.</p></div></div>
       <div class="filters" id="filters"></div>
       <div class="grid" id="products"></div>
     </section>
@@ -72,6 +84,13 @@
   <footer id="sobre"><div class="footer-brand">MERCADO<span>10</span></div><b>TECNOLOGIA, ELETRÔNICOS E COMPONENTES</b><small>O catálogo consulta o banco de dados do Mercado 10. O carrinho ainda é demonstrativo e não registra pedidos. A loja não está aberta para vendas; checkout, frete, políticas, atendimento e pagamentos serão configurados antes do lançamento.</small><div class="footer-bottom">© Mercado 10 — Todos os direitos reservados.</div></footer>
   <aside class="drawer" id="drawer"><div class="drawer-head"><b>Meu carrinho</b><button class="close" onclick="toggleCart()">×</button></div><div class="drawer-items" id="drawer-items"></div><div class="total"><span>Total ilustrativo</span><span id="total">R$ 0,00</span></div><p class="note">Carrinho apenas para teste. A finalização de compra será ativada após a integração do sistema.</p></aside>
   <div class="modalbg" id="modalbg"><div class="modal" id="detail-content"></div></div>
-  <script src="app.js?v=11" defer></script>
+  <nav class="mobile-bottom" aria-label="Navegação principal">
+    <a class="selected" href="#"><span>⌂</span><small>Início</small></a>
+    <a href="#categorias"><span>▦</span><small>Categorias</small></a>
+    <a href="#catalogo"><span>▷</span><small>Vídeos</small></a>
+    <a href="conta.html"><span>♙</span><small>Notificações</small></a>
+    <a href="conta.html"><span>♧</span><small>Eu</small></a>
+  </nav>
+  <script src="app.js?v=12" defer></script>
 </body>
 </html>
