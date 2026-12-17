@@ -376,3 +376,32 @@ body.account-page footer small{color:#888}
 /* Página de produto: descrição ocupa toda a largura do painel */
 .product-detail-shell>.product-description{grid-column:1/-1}
 @media(max-width:700px){.product-detail-shell>.product-description{grid-column:1}}
+
+/* Acabamento oficial Mercado 10 — página de produto e notificações */
+body.product-page{background:#f5f5f5;color:#333}
+body.product-page .announcement{background:#d94320;color:#fff;letter-spacing:1px}
+body.product-page .head{background:#ee4d2d;color:#fff;border:0;box-shadow:0 2px 9px #8b260f22}
+body.product-page .logo{color:#fff}
+body.product-page .logo span{color:#ffe0d5}
+body.product-page .search{background:#fff;border:2px solid #fff;border-radius:4px}
+body.product-page .search input{color:#333}
+body.product-page .search button{background:#d94320;color:#fff}
+body.product-page .head-actions a{color:#fff}
+body.product-page .main-nav{background:#fff;border-bottom:1px solid #eee}
+body.product-page .product-detail-shell,body.product-page .product-description,body.product-page .review-section,body.product-page .recommend-section{border:1px solid #eee;box-shadow:0 2px 10px #00000006;border-radius:6px}
+body.product-page .product-buttons button{width:100%;min-height:48px;border-radius:4px;font-size:13px;letter-spacing:.25px;transition:background .18s,transform .18s}
+body.product-page .product-buttons .primary{background:#ee4d2d!important;color:#fff!important;border:1px solid #ee4d2d!important;box-shadow:0 2px 5px #ee4d2d25}
+body.product-page .product-buttons .primary:hover{background:#d94320!important}
+body.product-page .product-buttons .outline-button{background:#fff!important;color:#ee4d2d!important;border:1px solid #ee4d2d!important}
+body.product-page .product-buttons .outline-button:hover{background:#fff5f1!important}
+body.product-page .product-buttons button:disabled{opacity:.48;cursor:not-allowed}
+body.product-page .review-form button{background:#ee4d2d;color:#fff}
+.m10-toast{position:fixed;z-index:9999;left:50%;bottom:24px;transform:translate(-50%,18px);width:min(560px,calc(100% - 28px));display:flex;align-items:center;gap:12px;padding:15px 16px;background:#fff;border:1px solid #f2d2c8;border-left:4px solid #ee4d2d;border-radius:8px;box-shadow:0 12px 38px #24120f25;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;color:#333}
+.m10-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.m10-toast-icon{width:30px;height:30px;flex:none;display:grid;place-items:center;background:#eaf8ef;color:#21834a;border-radius:50%;font-weight:900}
+.m10-toast-copy{display:grid;gap:3px;min-width:0;flex:1}
+.m10-toast-copy b{font-size:13px;color:#292929}
+.m10-toast-copy small{font-size:11px;color:#777;overflow-wrap:anywhere}
+.m10-toast>a{color:#ee4d2d;font-size:12px;font-weight:800;white-space:nowrap}
+.m10-toast>button{border:0;background:transparent;color:#888;font-size:21px;padding:3px 5px}
+@media(max-width:560px){.m10-toast{bottom:16px;padding:12px}.m10-toast-copy b{font-size:12px}.m10-toast>a{font-size:11px}}
