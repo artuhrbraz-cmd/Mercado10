@@ -44,6 +44,8 @@ let products = [];
 let categories = [];
 let category = "Todos";
 let cart = {};
+const CART_KEY = 'm10_cart_v1';
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}') || {}; } catch { cart = {}; }
 
 const money = value => Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
@@ -156,6 +158,7 @@ function qty(id, amount) {
 }
 
 function updateCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
   const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
   let total = 0;
   document.getElementById("count").textContent = count;
@@ -203,6 +206,8 @@ async function initStore() {
     ]);
     categories = categoryRows;
     products = productRows;
+    Object.keys(cart).forEach(id => { const p=products.find(item=>item.id===id); if(!p || Number(p.stock_quantity)<=0) delete cart[id]; else cart[id]=Math.min(Math.max(0,Number(cart[id])||0),Number(p.stock_quantity)); if(!cart[id]) delete cart[id]; });
+    updateCart();
     categoryShowcase();
     filters();
     render();
