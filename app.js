@@ -124,9 +124,9 @@ function render() {
       <div class="actions"><button class="add" data-add="${product.id}">ADICIONAR</button><button class="view" data-view="${product.id}">VER</button></div></div>
     </article>`;
   }).join("");
-  target.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => detail(el.dataset.open)));
+  target.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => { location.href = "produto.html?id=" + encodeURIComponent(el.dataset.open); }));
   target.querySelectorAll("[data-add]").forEach(el => el.addEventListener("click", event => { event.stopPropagation(); add(el.dataset.add); }));
-  target.querySelectorAll("[data-view]").forEach(el => el.addEventListener("click", event => { event.stopPropagation(); detail(el.dataset.view); }));
+  target.querySelectorAll("[data-view]").forEach(el => el.addEventListener("click", event => { event.stopPropagation(); location.href = "produto.html?id=" + encodeURIComponent(el.dataset.view); }));
 }
 
 function setCat(name) { category = name; filters(); render(); }
@@ -175,6 +175,7 @@ function updateCart() {
     button.addEventListener("click", () => qty(button.dataset.qty, Number(button.dataset.amount)))
   );
   document.getElementById("total").textContent = money(total);
+  const start=document.querySelector(".checkout-start"); if(start) start.disabled=count===0;
 }
 
 function detail(id) {
@@ -223,3 +224,28 @@ filters();
 updateCart();
 initHeroCarousel();
 initStore();
+
+const apiHeaders = token => ({apikey:SUPABASE_KEY,Authorization:"Bearer "+token,"Content-Type":"application/json"});
+function beginCheckout(){ if(!Object.keys(cart).length){alert("Adicione produtos ao carrinho.");return;} const token=sessionStorage.getItem("m10_access_token"); if(!token){location.href="conta.html?next=checkout";return;} showCheckout(token); }
+async function showCheckout(token){
+ const box=document.getElementById("checkout-content"); box.innerHTML="<div class=\"modalhead\"><b>Finalizar compra</b><button class=\"close\" onclick=\"closeCheckout()\">×</button></div><p>Carregando...</p>"; document.getElementById("checkoutbg").classList.add("show");
+ try{
+  const rr=await Promise.all([fetch(SUPABASE_URL+"/auth/v1/user",{headers:apiHeaders(token)}),fetch(SUPABASE_URL+"/rest/v1/m10_customer_profiles?select=full_name,phone,email",{headers:apiHeaders(token)})]);
+  if(!rr[0].ok)throw Error("Sua sessão expirou. Entre novamente."); const user=await rr[0].json(); const profs=rr[1].ok?await rr[1].json():[]; const profile=profs[0]||{};
+  const items=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id===id);return p?{product_id:p.id,name:p.name,quantity:q,unit_price:Number(p.price),line_total:Number(p.price)*q,pix_code:p.pix_code||""}:null}).filter(Boolean);
+  if(!items.length)throw Error("Carrinho vazio."); const total=items.reduce((s,x)=>s+x.line_total,0);
+  box.innerHTML="<div class=\"modalhead\"><b>Endereço de entrega</b><button class=\"close\" onclick=\"closeCheckout()\">×</button></div><form id=\"checkout-form\" class=\"checkout-form\">"+
+  field("Nome completo","recipient_name","text",profile.full_name||user.user_metadata?.full_name||"")+field("Telefone","phone","tel",profile.phone||user.user_metadata?.phone||"")+field("E-mail","email","email",user.email||"","readonly")+field("CEP","cep","text","")+
+  field("Rua / Avenida","street","text","","wide")+field("Número","number","text","")+field("Complemento","complement","text","")+field("Bairro","neighborhood","text","")+field("Cidade","city","text","")+field("Estado (UF)","state","text","")+field("Ponto de referência","reference","text","","wide")+
+  "<div class=\"wide checkout-total\"><span>Total dos produtos</span><b>"+money(total)+"</b></div><div class=\"wide checkout-disclaimer\">Frete ainda não calculado. PIX estático exige conferência manual do valor e destinatário no banco. O pedido ficará aguardando confirmação do vendedor.</div><button class=\"primary wide\" type=\"submit\">CONFIRMAR ENDEREÇO E GERAR PEDIDO</button></form>";
+  document.getElementById("checkout-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const address={recipient_name:f.get("recipient_name"),phone:f.get("phone"),cep:f.get("cep"),street:f.get("street"),number:f.get("number"),complement:f.get("complement"),neighborhood:f.get("neighborhood"),city:f.get("city"),state:String(f.get("state")).toUpperCase(),reference:f.get("reference")};
+   const payload={user_id:user.id,items:items.map(({pix_code,...x})=>x),shipping_address:address,subtotal:total,shipping_amount:0,total:total,payment_method:"pix",payment_status:"pending",order_status:"awaiting_payment",pix_instructions:items.map(x=>({product_name:x.name,quantity:x.quantity,amount:x.line_total,pix_code:x.pix_code}))};
+   const btn=e.currentTarget.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="CRIANDO PEDIDO...";try{const r=await fetch(SUPABASE_URL+"/rest/v1/m10_orders",{method:"POST",headers:{...apiHeaders(token),Prefer:"return=representation"},body:JSON.stringify(payload)});const d=await r.json().catch(()=>[]);if(!r.ok)throw Error(d.message||d.details||"Não foi possível criar o pedido.");cart={};updateCart();showPixResult(d[0]);}catch(err){alert(err.message);btn.disabled=false;btn.textContent="CONFIRMAR ENDEREÇO E GERAR PEDIDO";}});
+ }catch(err){box.innerHTML="<div class=\"modalhead\"><b>Não foi possível continuar</b><button class=\"close\" onclick=\"closeCheckout()\">×</button></div><p>"+escapeHTML(err.message)+"</p><a class=\"primary\" href=\"conta.html?next=checkout\">ENTRAR NA CONTA</a>";}
+}
+function field(label,name,type,value,wide){return "<label"+(wide?" class=\"wide\"":"")+">"+label+"<input name=\""+name+"\" type=\""+type+"\" value=\""+escapeHTML(value)+"\" "+(name==="email"?"readonly":"")+" required maxlength=\"160\"></label>";}
+function showPixResult(order){const rows=(order.pix_instructions||[]).map((x,i)=>"<section class=\"pix-item\"><b>"+escapeHTML(x.product_name)+"</b><p>Valor de referência: "+money(x.amount)+"</p>"+(x.pix_code?"<textarea readonly id=\"pix-"+i+"\">"+escapeHTML(x.pix_code)+"</textarea><button onclick=\"copyPix("+i+")\">COPIAR CÓDIGO PIX</button>":"<p class=\"pix-missing\">Código PIX não cadastrado para este produto. Fale com o vendedor antes de pagar.</p>")+"</section>").join("");document.getElementById("checkout-content").innerHTML="<div class=\"modalhead\"><b>Pedido #"+order.order_number+"</b><button class=\"close\" onclick=\"closeCheckout()\">×</button></div><div class=\"checkout-success\"><h2>Pedido registrado!</h2><p>Aguardando conferência manual do pagamento.</p><b>Total: "+money(order.total)+"</b></div>"+rows+"<p class=\"checkout-disclaimer\">PIX estático não confirma pagamento automaticamente. O vendedor precisa conferir o recebimento.</p>";}
+function copyPix(i){const el=document.getElementById("pix-"+i);if(el){el.select();document.execCommand("copy");alert("Código PIX copiado.");}}
+function closeCheckout(){document.getElementById("checkoutbg").classList.remove("show");}
+
+document.getElementById("checkoutbg").addEventListener("click",e=>{if(e.target.id==="checkoutbg")closeCheckout();});
