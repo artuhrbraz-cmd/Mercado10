@@ -1,0 +1,4 @@
+{
+  "functions":{"api/share.js":{"includeFiles":"produto.html"}},
+  "rewrites":[{"source":"/produto/:slug","destination":"/api/share?slug=:slug"}]
+}
