@@ -129,3 +129,116 @@ footer{margin-top:0}
 .account-coming{margin-top:25px;padding:16px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff08}.account-coming p{font-size:13px;color:#a9bbd2;line-height:1.5;margin-bottom:0}
 .account-page footer{background:#050a12;color:#dce8f8;text-align:center;padding:30px 18px}.account-page footer small{display:block;color:#8fa3bc;max-width:500px;margin:12px auto}.account-page .footer-bottom{margin-top:20px;color:#91a4bc;font-size:12px}.account-page .footer-bottom a{color:#b9d7ff}
 @media(max-width:560px){.account-main{padding:30px 13px 48px}.account-panel{padding:23px 18px}.profile-head{align-items:flex-start}}
+
+
+/* Mercado 10 — marketplace laranja, inspirado em grandes lojas online */
+body.storefront{
+  --market-orange:#ee4d2d;--market-orange-dark:#d94325;--market-bg:#f5f5f5;
+  background:var(--market-bg);color:#222;
+}
+body.storefront .announcement{
+  background:linear-gradient(90deg,#f15a24,#ee4d2d);color:#fff;
+  padding:8px 14px;font-size:10px;letter-spacing:.7px;
+}
+body.storefront .announcement span{color:#ffe1d8}
+body.storefront .head{
+  background:linear-gradient(90deg,#f15a24,#ee4d2d);color:#fff;
+  border:0;box-shadow:none;padding-top:17px;padding-bottom:17px;gap:28px;
+}
+body.storefront .logo{color:#fff;font-size:29px;letter-spacing:-1.4px}
+body.storefront .logo span{color:#fff}
+body.storefront .search{
+  background:#fff;border:0;border-radius:3px;padding:3px;max-width:none;
+  box-shadow:0 1px 2px #8d210f22;
+}
+body.storefront .search input{color:#333;padding:12px 14px;font-size:13px}
+body.storefront .search input::placeholder{color:#999}
+body.storefront .search button{background:#ee4d2d;color:#fff;width:48px;font-size:23px}
+body.storefront .head-actions .account,body.storefront .head-actions .cart{color:#fff}
+body.storefront .head-actions .account span,body.storefront .head-actions .cart span{font-size:22px}
+body.storefront .main-nav{
+  background:#fff;color:#555;border:0;justify-content:center;gap:32px;
+  box-shadow:0 1px 3px #0000000b;padding:12px 18px;
+}
+body.storefront .main-nav a:hover{color:#ee4d2d}
+body.storefront main{max-width:1240px;margin:18px auto 0;padding:0 18px}
+body.storefront .demo{
+  background:#fff7f3;border:1px solid #ffd6c9;color:#a53a22;
+  border-radius:4px;font-size:11px;
+}
+body.storefront .hero-carousel{border-radius:3px;box-shadow:0 2px 8px #00000010}
+body.storefront .hero-slide{min-height:350px}
+body.storefront .hero-slides{min-height:350px}
+body.storefront .hero-cta{background:#ee4d2d;border-radius:3px}
+body.storefront .hero-cta:hover{background:#d94325}
+body.storefront .carousel-dot.active{background:#ee4d2d}
+body.storefront .carousel-arrow:hover{background:#ee4d2d}
+body.storefront .hero-benefits{background:#fff;color:#333;border-top:1px solid #eee}
+body.storefront .hero-benefits b{color:#333;font-size:11px}
+body.storefront .hero-benefits small{color:#888}
+body.storefront .category-section{padding:18px 18px 20px;margin:20px 0 0;background:#fff}
+body.storefront .category-section .section-heading h2{color:#333;font-size:20px}
+body.storefront .category-section .section-heading>a{color:#ee4d2d}
+body.storefront .category-section .eyebrow{color:#ee4d2d}
+body.storefront .category-section .category-card{
+  background:#fff;border:1px solid #f0f0f0;color:#333;border-radius:3px;
+  backdrop-filter:none;padding:14px 7px 12px;
+}
+body.storefront .category-section .category-card:hover{
+  border-color:#ee4d2d;box-shadow:0 2px 8px #ee4d2d14;transform:translateY(-2px);
+}
+body.storefront .category-section .category-icon{background:#fff5f1;border-radius:50%;width:58px;height:58px}
+body.storefront .catalog-section{
+  margin:18px 0 0;padding:20px 18px 26px;background:#fff;
+}
+body.storefront .catalog-section .section-heading h2{color:#333;font-size:20px}
+body.storefront .catalog-section .section-heading p{color:#888}
+body.storefront .catalog-section .eyebrow{color:#ee4d2d}
+body.storefront .filter{border-radius:3px;background:#fff;color:#555}
+body.storefront .filter.active{background:#ee4d2d;color:#fff;border-color:#ee4d2d}
+body.storefront .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+body.storefront .product{
+  border:1px solid #f0f0f0;border-radius:2px;background:#fff;box-shadow:none;
+}
+body.storefront .product:hover{
+  border-color:#ee4d2d;transform:translateY(-2px);box-shadow:0 3px 12px #00000012;
+}
+body.storefront .photo{height:190px;background:#fff;padding:10px}
+body.storefront .info{padding:10px}
+body.storefront .cat{color:#999;font-size:9px}
+body.storefront .info h3{font-size:12px;font-weight:500;color:#333;min-height:34px;margin:6px 0}
+body.storefront .price{font-size:19px;color:#ee4d2d;font-weight:700}
+body.storefront .note{font-size:10px;color:#888}
+body.storefront .actions button{border-radius:2px}
+body.storefront .actions .add{background:#ee4d2d}
+body.storefront .actions .add:hover{background:#d94325}
+body.storefront .actions .view{background:#fff1ec;color:#ee4d2d}
+body.storefront footer{background:#fff;color:#555;border-top:1px solid #eee}
+body.storefront footer small{color:#888}
+body.storefront .footer-brand span{color:#ee4d2d}
+body.storefront .footer-bottom{border-color:#eee;color:#999}
+body.storefront .drawer{border-left:3px solid #ee4d2d}
+body.storefront .modal{border-radius:4px}
+body.storefront .modal button.primary{background:#ee4d2d;border-radius:3px}
+@media(max-width:900px){
+  body.storefront .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  body.storefront .announcement{font-size:9px}
+  body.storefront .head{padding:12px 13px;gap:10px}
+  body.storefront .logo{font-size:23px}
+  body.storefront .main-nav{gap:22px}
+  body.storefront main{padding:0 10px;margin-top:10px}
+  body.storefront .hero-slides,body.storefront .hero-slide{min-height:310px}
+  body.storefront .hero-slide{padding:36px 22px}
+  body.storefront .hero-slide h1{font-size:31px}
+  body.storefront .hero-benefits{padding:13px 15px}
+  body.storefront .category-section{padding:15px 10px}
+  body.storefront .category-showcase{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  body.storefront .category-card b{font-size:8px}
+  body.storefront .catalog-section{padding:16px 10px 22px}
+  body.storefront .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  body.storefront .photo{height:145px}
+  body.storefront .info{padding:8px}
+  body.storefront .price{font-size:18px}
+}
