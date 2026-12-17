@@ -52,7 +52,7 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "
 
 async function dbGet(table, query = "") {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*${query}`, {
-    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+    headers: { apikey: SUPABASE_KEY }
   });
   if (!response.ok) {
     const message = await response.text();
