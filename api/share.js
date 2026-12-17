@@ -6,7 +6,7 @@ module.exports = async (req, res) => {
   try {
     const slug = String(req.query.slug || "").trim().toLowerCase();
     if (!slug || !/^[a-z0-9-]{1,140}$/.test(slug)) return res.status(400).send("Produto inválido.");
-    const response = await fetch(SUPABASE_URL + "/rest/v1/m10_products?select=id,name,slug,image_url,short_description,description,is_active&slug=eq." + encodeURIComponent(slug) + "&is_active=eq.true&limit=1", {headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}});
+    const response = await fetch(SUPABASE_URL + "/rest/v1/m10_products?select=id,name,slug,image_url,short_description,description,is_active&slug=eq." + encodeURIComponent(slug) + "&is_active=eq.true&limit=1", {headers:{apikey:SUPABASE_KEY}});
     if (!response.ok) throw new Error("Não foi possível consultar o produto.");
     const rows = await response.json();
     if (!rows.length) return res.status(404).send("Produto não encontrado.");
