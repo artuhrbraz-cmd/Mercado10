@@ -1,5 +1,3 @@
-const fs = require("fs");
-const path = require("path");
 const SUPABASE_URL = "https://xlazpgwsxilrjtvohyij.supabase.co";
 const SUPABASE_KEY = "sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3";
 const BASE = "https://mercado10-artuhrbraz-6530.vercel.app";
@@ -12,15 +10,15 @@ module.exports = async (req, res) => {
     if (!response.ok) throw new Error("Não foi possível consultar o produto.");
     const rows = await response.json();
     if (!rows.length) return res.status(404).send("Produto não encontrado.");
-    const p = rows[0], title = p.name + " | Mercado 10";
+    const p = rows[0];
+    const title = p.name + " | Mercado 10";
     const description = (p.short_description || p.description || "Confira este produto no Mercado 10.").slice(0,250);
-    const image = p.image_url || BASE + "/og-mercado10.png";
+    const image = p.image_url || "";
     const canonical = BASE + "/produto/" + p.slug;
-    let html = fs.readFileSync(path.join(process.cwd(),"produto.html"),"utf8");
-    html = html.replace(/<title>[^<]*<\/title>/i,"<title>"+esc(title)+"</title>");
-    html = html.replace("</head>",'<meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(canonical)+'"><meta property="og:type" content="product"><meta property="og:site_name" content="Mercado 10"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(canonical)+'"><meta property="og:image" content="'+esc(image)+'"><meta property="og:image:alt" content="'+esc(p.name)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(image)+'"><script>window.M10_PRODUCT_ID="'+esc(p.id)+'";</script></head>');
+    const destination = BASE + "/produto.html?id=" + encodeURIComponent(p.id);
+    const html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(canonical)+'"><meta property="og:type" content="product"><meta property="og:site_name" content="Mercado 10"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(canonical)+'"><meta property="og:image" content="'+esc(image)+'"><meta property="og:image:secure_url" content="'+esc(image)+'"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="'+esc(p.name)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(image)+'"><script>window.location.replace('+JSON.stringify(destination)+');</script></head><body><p>Abrindo <a href="'+esc(destination)+'">'+esc(p.name)+'</a> no Mercado 10...</p></body></html>';
     res.setHeader("Content-Type","text/html; charset=utf-8");
-    res.setHeader("Cache-Control","public, s-maxage=300, stale-while-revalidate=600");
+    res.setHeader("Cache-Control","public, s-maxage=60, stale-while-revalidate=120");
     return res.status(200).send(html);
   } catch(error) { console.error("Mercado 10 share route:",error); return res.status(500).send("Não foi possível abrir este produto."); }
 };
