@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ee4d2d">
   <meta name="description" content="Mercado 10 — tecnologia, eletrônicos e componentes.">
   <title>Mercado 10 | Tecnologia e eletrônicos</title>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body class="storefront">
   <div class="announcement">MERCADO 10 <span>•</span> OFERTAS E NOVIDADES TODOS OS DIAS</div>
@@ -82,8 +82,8 @@
     </section>
   </main>
   <footer id="sobre"><div class="footer-brand">MERCADO<span>10</span></div><b>TECNOLOGIA, ELETRÔNICOS E COMPONENTES</b><small>Catálogo de demonstração. Os valores e estoques são ilustrativos. O carrinho permite testar a navegação, mas ainda não registra pedidos nem recebe pagamentos.</small><div class="footer-bottom">© Mercado 10 — Todos os direitos reservados.</div></footer>
-  <aside class="drawer" id="drawer"><div class="drawer-head"><b>Meu carrinho</b><button class="close" onclick="toggleCart()">×</button></div><div class="drawer-items" id="drawer-items"></div><div class="total"><span>Total ilustrativo</span><span id="total">R$ 0,00</span></div><p class="note">Carrinho apenas para teste. A finalização de compra será ativada após a integração do sistema.</p></aside>
-  <div class="modalbg" id="modalbg"><div class="modal" id="detail-content"></div></div>
+  <aside class="drawer" id="drawer"><div class="drawer-head"><b>Meu carrinho</b><button class="close" onclick="toggleCart()">×</button></div><div class="drawer-items" id="drawer-items"></div><div class="total"><span>Subtotal</span><span id="total">R$ 0,00</span></div><button class="primary checkout-start" onclick="beginCheckout()">CONTINUAR COMPRA</button><p class="note">Endereço e pagamento serão solicitados na próxima etapa.</p></aside>
+  <div class="modalbg" id="modalbg"><div class="modal" id="detail-content"></div></div><div class="modalbg" id="checkoutbg"><div class="modal checkout-modal" id="checkout-content"></div></div>
   <nav class="mobile-bottom" aria-label="Navegação principal">
     <a class="selected" href="#"><span>⌂</span><small>Início</small></a>
     <a href="#categorias"><span>▦</span><small>Categorias</small></a>
@@ -91,6 +91,6 @@
     <a href="#catalogo"><span>％</span><small>Ofertas</small></a>
     <a href="conta.html"><span>♙</span><small>Minha conta</small></a>
   </nav>
-  <script src="app.js?v=13" defer></script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>
