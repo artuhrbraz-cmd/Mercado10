@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const API="https://xlazpgwsxilrjtvohyij.supabase.co",KEY="sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3";
-const $=s=>document.querySelector(s), id=new URLSearchParams(location.search).get("id");
+const $=s=>document.querySelector(s), id=window.M10_PRODUCT_ID||new URLSearchParams(location.search).get("id");
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let product=null,products=[],reviews=[],galleryIndex=0;
