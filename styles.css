@@ -312,3 +312,31 @@ body.storefront .mobile-bottom{display:none}
  body.storefront footer{padding-bottom:90px}
 }
 @media(max-width:380px){body.storefront .quick-links{grid-template-columns:repeat(6,58px)}body.storefront .quick-icon{width:40px;height:40px}}
+
+/* Tema Mercado 10 compartilhado entre loja, cliente e administração */
+:root{--blue:#ee4d2d;--blue2:#d94325}
+body.admin-page,body.account-page{background:#f5f5f5;color:#333}
+body.admin-page .top{background:#ee4d2d;color:#fff;text-align:center;padding:10px 12px;font-size:10px;font-weight:900;letter-spacing:1px}
+body.admin-page .head,body.account-page .head{background:linear-gradient(110deg,#f77b35,#ee4d2d);color:#fff;border:0;padding:14px max(16px,calc((100% - 1180px)/2))}
+body.admin-page .logo span,body.account-page .logo span{color:#fff}
+body.admin-page .head .cart,body.account-page .back-store{color:#fff;font-weight:800;font-size:12px}
+body.admin-page .admin-wrap{max-width:1100px;margin:22px auto 60px}
+body.admin-page .admin-card{border:1px solid #eee;border-radius:8px;box-shadow:0 2px 10px #00000008}
+body.admin-page .admin-card h2{color:#333}
+body.admin-page .admin-btn{background:#ee4d2d;border-radius:4px}
+body.admin-page .admin-btn.alt{background:#fff1ec;color:#ee4d2d;border:1px solid #ffd9ce}
+body.admin-page .admin-form input:focus,body.admin-page .admin-form select:focus,body.admin-page .admin-form textarea:focus{outline:2px solid #ee4d2d33;border-color:#ee4d2d}
+body.account-page .account-intro .eyebrow,body.account-page .eyebrow{color:#ee4d2d}
+body.account-page .account-intro h1 em{color:#ee4d2d}
+body.account-page .primary{background:#ee4d2d;border-radius:4px}
+body.account-page .auth-tabs button.active{color:#ee4d2d;border-color:#ee4d2d}
+body.account-page .outline-button,body.account-page .text-action{color:#ee4d2d;border-color:#ee4d2d}
+body.account-page .auth-form input:focus{outline:2px solid #ee4d2d33;border-color:#ee4d2d}
+body.account-page footer{background:#fff;color:#555;border-top:1px solid #eee}
+body.account-page footer small{color:#888}
+body.account-page .footer-brand span{color:#ee4d2d}
+body.account-page .footer-bottom{border-color:#eee;color:#999}
+body.storefront .mobile-bottom button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;color:#777;padding:0}
+body.storefront .mobile-bottom button span{font-size:23px;line-height:25px}
+body.storefront .mobile-bottom button small{font-size:9px}
+@media(max-width:620px){body.admin-page .admin-wrap{margin:12px auto 40px}body.admin-page .head,body.account-page .head{padding:12px 14px}}
