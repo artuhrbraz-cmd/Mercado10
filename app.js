@@ -212,6 +212,7 @@ async function initStore() {
     categoryShowcase();
     filters();
     render();
+    if(new URLSearchParams(location.search).get('checkout')==='1') setTimeout(beginCheckout,250);
   } catch (error) {
     console.error(error);
     target.innerHTML = '<div class="empty">Não foi possível carregar o catálogo agora. Atualize a página em instantes.</div>';
