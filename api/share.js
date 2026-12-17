@@ -1,6 +1,6 @@
 const SUPABASE_URL = "https://xlazpgwsxilrjtvohyij.supabase.co";
 const SUPABASE_KEY = "sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3";
-const BASE = "https://mercado10-artuhrbraz-6530.vercel.app";
+const BASE = "https://mercado10.vercel.app";
 const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 module.exports = async (req, res) => {
   try {
