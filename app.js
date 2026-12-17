@@ -118,7 +118,7 @@ function render() {
     return `<article class="product" data-open="${product.id}">
       <div class="photo">${image ? `<img loading="lazy" src="${escapeHTML(image)}" alt="${name}">` : '<span>Imagem em breve</span>'}</div>
       <div class="info"><div class="cat">${cat}</div><h3>${name}</h3>
-      <div class="price">${money(product.price)}</div>
+      <div class="price">${money(product.price)}</div><div class="note" style="color:#16834a;font-weight:700">🚚 FRETE GRÁTIS</div>
       ${Number(product.compare_at_price) > Number(product.price) ? `<div class="note"><s>${money(product.compare_at_price)}</s> <b style="color:#ee4d2d">OFERTA</b></div>` : ""}
       <div class="note">${Number(product.stock_quantity) > 0 ? "Disponível" : "Consulte disponibilidade"}</div>
       <div class="actions"><button class="add" data-add="${product.id}">ADICIONAR</button><button class="view" data-view="${product.id}">VER</button></div></div>
@@ -187,7 +187,7 @@ function detail(id) {
     <div class="modalhead"><b>${escapeHTML(product.name)}</b><button class="close" onclick="closeDetail()">×</button></div>
     <div class="detail">${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}">` : '<div class="photo">Imagem em breve</div>'}
     <div><div class="cat">${escapeHTML(categoryName)}</div><h2>${escapeHTML(product.name)}</h2>
-    <div class="price">${money(product.price)}</div><p>${escapeHTML(product.description || product.short_description || "Mais informações em breve.")}</p>
+    <div class="price">${money(product.price)}</div><div class="note" style="color:#16834a;font-weight:700">🚚 FRETE GRÁTIS</div><p>${escapeHTML(product.description || product.short_description || "Mais informações em breve.")}</p>
     <p>${Number(product.stock_quantity) > 0 ? `Estoque informado: ${Number(product.stock_quantity)} unidade(s).` : "Disponibilidade a confirmar."}</p>
     <button class="primary" id="detail-add" ${Number(product.stock_quantity) <= 0 ? "disabled" : ""}>ADICIONAR AO CARRINHO</button></div></div>`;
   document.getElementById("detail-add").addEventListener("click", () => { add(product.id); closeDetail(); });
