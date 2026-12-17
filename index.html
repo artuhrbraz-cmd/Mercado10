@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ee4d2d">
   <meta name="description" content="Mercado 10 — tecnologia, eletrônicos e componentes.">
   <title>Mercado 10 | Tecnologia e eletrônicos</title>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body class="storefront">
   <div class="announcement">MERCADO 10 <span>•</span> OFERTAS E NOVIDADES TODOS OS DIAS</div>
@@ -22,7 +22,7 @@
     <a href="#">Início</a><a href="#categorias">Categorias</a><a href="#catalogo">Produtos</a><a href="#catalogo">Ofertas</a><a href="#sobre">Sobre o Mercado 10</a>
   </nav>
   <main>
-    <div class="demo"><b>LOJA EM PREPARAÇÃO:</b> este catálogo já consulta o banco de dados do Mercado 10. Os produtos aparecerão aqui após serem cadastrados e publicados. Checkout, entrega e pagamentos ainda não estão habilitados.</div>
+    <div class="demo"><b>CATÁLOGO DE DEMONSTRAÇÃO:</b> explore os produtos e teste a busca e o carrinho. Os preços, estoques e ofertas são ilustrativos; compras reais serão liberadas após a configuração do checkout.</div>
     <section class="hero-carousel" aria-label="Destaques Mercado 10" aria-roledescription="carrossel">
       <div class="hero-slides" id="hero-slides">
         <article class="hero-slide is-active" data-slide="0" style="--slide-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1800&q=85')">
@@ -76,21 +76,21 @@
       <div class="category-showcase" id="category-showcase"><div class="loading-categories">Carregando categorias...</div></div>
     </section>
     <section id="catalogo" class="catalog-section">
-      <div class="section-heading"><div><span class="eyebrow">SELEÇÃO MERCADO 10</span><h2>Descobertas para você</h2><p>Produtos de demonstração para visualizar a nova loja.</p></div></div>
+      <div class="section-heading"><div><span class="eyebrow">SELEÇÃO MERCADO 10</span><h2>Descobertas para você</h2><p>Itens ilustrativos para você conhecer a vitrine Mercado 10.</p></div></div>
       <div class="filters" id="filters"></div>
       <div class="grid" id="products"></div>
     </section>
   </main>
-  <footer id="sobre"><div class="footer-brand">MERCADO<span>10</span></div><b>TECNOLOGIA, ELETRÔNICOS E COMPONENTES</b><small>O catálogo consulta o banco de dados do Mercado 10. O carrinho ainda é demonstrativo e não registra pedidos. A loja não está aberta para vendas; checkout, frete, políticas, atendimento e pagamentos serão configurados antes do lançamento.</small><div class="footer-bottom">© Mercado 10 — Todos os direitos reservados.</div></footer>
+  <footer id="sobre"><div class="footer-brand">MERCADO<span>10</span></div><b>TECNOLOGIA, ELETRÔNICOS E COMPONENTES</b><small>Catálogo de demonstração. Os valores e estoques são ilustrativos. O carrinho permite testar a navegação, mas ainda não registra pedidos nem recebe pagamentos.</small><div class="footer-bottom">© Mercado 10 — Todos os direitos reservados.</div></footer>
   <aside class="drawer" id="drawer"><div class="drawer-head"><b>Meu carrinho</b><button class="close" onclick="toggleCart()">×</button></div><div class="drawer-items" id="drawer-items"></div><div class="total"><span>Total ilustrativo</span><span id="total">R$ 0,00</span></div><p class="note">Carrinho apenas para teste. A finalização de compra será ativada após a integração do sistema.</p></aside>
   <div class="modalbg" id="modalbg"><div class="modal" id="detail-content"></div></div>
   <nav class="mobile-bottom" aria-label="Navegação principal">
     <a class="selected" href="#"><span>⌂</span><small>Início</small></a>
     <a href="#categorias"><span>▦</span><small>Categorias</small></a>
-    <a href="#catalogo"><span>▷</span><small>Vídeos</small></a>
-    <a href="conta.html"><span>♙</span><small>Notificações</small></a>
-    <a href="conta.html"><span>♧</span><small>Eu</small></a>
+    <button type="button" onclick="toggleCart()"><span>🛒</span><small>Carrinho</small></button>
+    <a href="#catalogo"><span>％</span><small>Ofertas</small></a>
+    <a href="conta.html"><span>♙</span><small>Minha conta</small></a>
   </nav>
-  <script src="app.js?v=12" defer></script>
+  <script src="app.js?v=13" defer></script>
 </body>
 </html>
