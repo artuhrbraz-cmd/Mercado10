@@ -4,7 +4,7 @@ const SB_KEY="sb_publishable_i5dism7cXa4dAj2G0vEhwQ_IhK8nnK3";
 const $=id=>document.getElementById(id);
 let token="", user=null, products=[], categories=[], customers=[], orders=[], reviews=[];
 const msg=(id,text,type="")=>{$(id).textContent=text;$(id).className="admin-status "+type;};
-const headers=(extra={})=>({"apikey":SB_KEY,"Authorization":"Bearer "+(token||SB_KEY),"Content-Type":"application/json",...extra});
+const headers=(extra={})=>({"apikey":SB_KEY,...(token?{"Authorization":"Bearer "+token}:{}),"Content-Type":"application/json",...extra});
 async function authRequest(path,body){const r=await fetch(SB_URL+"/auth/v1/"+path,{method:"POST",headers:headers(),body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw new Error(data.msg||data.message||data.error_description||"Falha na autenticação.");return data;}
 async function login(){const email=$("email").value.trim(),password=$("password").value;if(!email||!password)throw Error("Informe e-mail e senha.");const data=await authRequest("token?grant_type=password",{email,password});token=data.access_token;user=data.user;await checkAdmin();}
 async function signup(){const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<8)throw Error("Informe um e-mail válido e uma senha com pelo menos 8 caracteres.");const data=await authRequest("signup",{email,password});if(data.access_token){token=data.access_token;user=data.user;await checkAdmin();}else msg("authMsg","Conta criada. Verifique seu e-mail para confirmar o cadastro. Depois volte aqui e entre.", "ok");}
