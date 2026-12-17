@@ -117,7 +117,7 @@ function render() {
     const image = productImage(product);
     return `<article class="product" data-open="${product.id}">
       <div class="photo">${image ? `<img loading="lazy" src="${escapeHTML(image)}" alt="${name}">` : '<span>Imagem em breve</span>'}</div>
-      <div class="info"><div class="cat">${cat}</div><h3>${name}</h3><span class="demo-tag">PRODUTO DEMONSTRAÇÃO</span>
+      <div class="info"><div class="cat">${cat}</div><h3>${name}</h3>
       <div class="price">${money(product.price)}</div>
       ${Number(product.compare_at_price) > Number(product.price) ? `<div class="note"><s>${money(product.compare_at_price)}</s> <b style="color:#ee4d2d">OFERTA</b></div>` : ""}
       <div class="note">${Number(product.stock_quantity) > 0 ? "Disponível" : "Consulte disponibilidade"}</div>
